@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f36f3d">
+  <meta name="description" content="ดวงดี — ไมโครเกมผูกดวงไทยฉบับย่อ เปลี่ยนจังหวะชีวิตให้เป็นพลังการให้กับโครงการเพื่อสังคมบนเทใจดอทคอม">
+  <title>ดวงดี — ดูดวง แล้วส่งต่อเรื่องดี ๆ</title>
+  <style>
+    :root {
+      --ink: #183c34;
+      --ink-soft: #49645d;
+      --cream: #fffaf0;
+      --paper: #ffffff;
+      --orange: #f36f3d;
+      --orange-deep: #dd5427;
+      --yellow: #ffd85a;
+      --green: #1d6655;
+      --green-soft: #dff2e7;
+      --pink: #ffd9d0;
+      --line: #dfded5;
+      --shadow: 0 18px 45px rgba(55, 74, 56, .12);
+      --radius-xl: 32px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --font: "Noto Sans Thai", "Thonburi", "Leelawadee UI", system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 7% 12%, rgba(255,216,90,.24), transparent 24rem),
+        radial-gradient(circle at 93% 32%, rgba(243,111,61,.11), transparent 24rem),
+        var(--cream);
+      font-family: var(--font);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    button, input { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; }
+
+    .skip-link {
+      position: fixed;
+      top: 10px;
+      left: 10px;
+      z-index: 100;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      transform: translateY(-160%);
+      transition: transform .2s;
+    }
+    .skip-link:focus { transform: translateY(0); }
+
+    .site-header {
+      width: min(1180px, calc(100% - 40px));
+      height: 78px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 900;
+      text-decoration: none;
+      letter-spacing: -.02em;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--orange);
+      border: 2px solid var(--ink);
+      border-radius: 50% 50% 48% 52%;
+      box-shadow: 3px 4px 0 var(--ink);
+      font-size: 20px;
+      transform: rotate(-5deg);
+    }
+    .brand-copy { font-size: 20px; }
+    .brand-copy em { color: var(--orange); font-style: normal; }
+
+    .taejai-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .taejai-link:hover { color: var(--orange-deep); }
+
+    .hero {
+      width: min(1180px, calc(100% - 40px));
+      min-height: calc(100vh - 110px);
+      margin: 16px auto 72px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(420px, .98fr);
+      align-items: center;
+      gap: clamp(36px, 7vw, 94px);
+    }
+
+    .eyebrow {
+      width: fit-content;
+      margin: 0 0 22px;
+      padding: 8px 13px;
+      border: 1.5px solid var(--ink);
+      border-radius: 999px;
+      background: var(--yellow);
+      box-shadow: 2px 3px 0 var(--ink);
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: .02em;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 680px;
+      font-size: clamp(48px, 6.4vw, 88px);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+    .hero-highlight {
+      position: relative;
+      display: inline-block;
+      color: var(--orange-deep);
+      isolation: isolate;
+    }
+    .hero-highlight::after {
+      content: "";
+      position: absolute;
+      left: -2%;
+      right: -4%;
+      bottom: 4px;
+      height: 22%;
+      z-index: -1;
+      border-radius: 10px 50% 10px 40%;
+      background: var(--yellow);
+      transform: rotate(-1deg);
+    }
+
+    .hero-lead {
+      max-width: 580px;
+      margin: 28px 0 0;
+      color: var(--ink-soft);
+      font-size: clamp(17px, 2vw, 20px);
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 30px;
+      color: var(--ink-soft);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 7px; }
+    .trust-row i {
+      width: 22px;
+      height: 22px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      font-style: normal;
+      font-size: 12px;
+    }
+
+    .fortune-shell { position: relative; }
+    .orbit-decoration {
+      position: absolute;
+      inset: -56px -46px auto auto;
+      width: 180px;
+      height: 180px;
+      border: 1.5px dashed rgba(24,60,52,.27);
+      border-radius: 50%;
+      animation: spin 24s linear infinite;
+      pointer-events: none;
+    }
+    .orbit-decoration::before,
+    .orbit-decoration::after {
+      content: "✦";
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--ink);
+    }
+    .orbit-decoration::before { top: 10px; right: 10px; }
+    .orbit-decoration::after { bottom: 4px; left: 16px; background: var(--pink); content: "♥"; }
+
+    .fortune-card {
+      position: relative;
+      z-index: 2;
+      padding: clamp(26px, 4vw, 42px);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,.92);
+      box-shadow: 10px 12px 0 var(--ink), var(--shadow);
+      backdrop-filter: blur(8px);
+    }
+    .card-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 8px;
+      color: var(--orange-deep);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .card-kicker::before {
+      content: "";
+      width: 24px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--orange);
+    }
+    .fortune-card h2 { margin: 0; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.025em; }
+    .card-desc { margin: 7px 0 28px; color: var(--ink-soft); font-size: 14px; }
+
+    .field { margin-bottom: 18px; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 800; }
+    label small { color: var(--ink-soft); font-weight: 500; }
+    input {
+      width: 100%;
+      height: 54px;
+      padding: 0 16px;
+      border: 1.5px solid #b9c0ba;
+      border-radius: 14px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus { border-color: var(--orange); box-shadow: 0 0 0 4px rgba(243,111,61,.16); }
+    input[aria-invalid="true"] { border-color: #c93e38; box-shadow: 0 0 0 4px rgba(201,62,56,.12); }
+    .error-message { min-height: 20px; margin: 6px 0 0; color: #a73430; font-size: 12px; font-weight: 700; }
+
+    .primary-button, .secondary-button, .project-button {
+      border: 0;
+      border-radius: 15px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform .18s, box-shadow .18s, background .18s;
+    }
+    .primary-button {
+      width: 100%;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 22px;
+      border: 2px solid var(--ink);
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 4px 5px 0 var(--ink);
+      font-size: 17px;
+    }
+    .primary-button:hover { transform: translate(-1px,-2px); box-shadow: 6px 7px 0 var(--ink); background: var(--orange-deep); }
+    .primary-button:active { transform: translate(3px,3px); box-shadow: 1px 2px 0 var(--ink); }
+    .primary-button:focus-visible, .secondary-button:focus-visible, .project-button:focus-visible, a:focus-visible {
+      outline: 3px solid #2775dd;
+      outline-offset: 3px;
+    }
+
+    .form-footnote { margin: 18px 0 0; text-align: center; color: #687972; font-size: 12px; }
+
+    .how-it-works {
+      width: min(920px, calc(100% - 40px));
+      margin: 0 auto 84px;
+      padding: 25px 28px;
+      display: grid;
+      grid-template-columns: auto 1fr auto 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .step-number {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid var(--ink);
+      border-radius: 50%;
+      background: var(--yellow);
+      font-weight: 900;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .step-copy strong { display: block; font-size: 14px; }
+    .step-copy small { color: var(--ink-soft); }
+
+    .results {
+      display: none;
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto 90px;
+      scroll-margin-top: 24px;
+    }
+    .results.is-visible { display: block; animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+
+    .result-hero {
+      position: relative;
+      min-height: 410px;
+      padding: clamp(28px, 5vw, 58px);
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      overflow: hidden;
+      border-radius: 36px;
+      background: var(--green);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .result-hero::before {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      right: -110px;
+      top: -120px;
+      border: 70px solid rgba(255,216,90,.14);
+      border-radius: 50%;
+    }
+    .result-overline { margin: 0 0 10px; color: #bfe5d6; font-size: 13px; font-weight: 900; letter-spacing: .08em; }
+    .result-hero h2 { max-width: 680px; margin: 0; font-size: clamp(38px, 6vw, 68px); line-height: 1.06; letter-spacing: -.045em; }
+    .result-summary { max-width: 610px; margin: 22px 0 0; color: #e8f5ef; font-size: 17px; }
+    .birth-signature {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 25px;
+    }
+    .birth-signature span {
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 999px;
+      background: rgba(255,255,255,.09);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .score-orbit { position: relative; min-height: 250px; display: grid; place-items: center; }
+    .score-orbit::before, .score-orbit::after {
+      content: "";
+      position: absolute;
+      border: 1px solid rgba(255,255,255,.28);
+      border-radius: 50%;
+    }
+    .score-orbit::before { width: 230px; height: 230px; }
+    .score-orbit::after { width: 286px; height: 286px; border-style: dashed; animation: spin 30s linear infinite reverse; }
+    .score-dot {
+      position: absolute;
+      z-index: 2;
+      width: 17px;
+      height: 17px;
+      top: calc(50% - 132px);
+      left: calc(50% + 55px);
+      border: 3px solid var(--green);
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 3px rgba(255,255,255,.2);
+    }
+    .score-circle {
+      position: relative;
+      z-index: 3;
+      width: 180px;
+      height: 180px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: var(--yellow);
+      color: var(--ink);
+      box-shadow: 0 0 0 10px rgba(255,255,255,.08), 0 18px 40px rgba(0,0,0,.16);
+      transform: rotate(-3deg);
+    }
+    .score-inner { text-align: center; transform: rotate(3deg); }
+    .score-number { display: block; font-size: 58px; font-weight: 950; line-height: .9; letter-spacing: -.06em; }
+    .score-label { font-size: 12px; font-weight: 900; }
+
+    .insight-grid { margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .insight-card {
+      min-height: 225px;
+      padding: 25px;
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      box-shadow: 0 8px 24px rgba(55,74,56,.06);
+    }
+    .insight-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      background: var(--green-soft);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-size: 21px;
+    }
+    .insight-card:nth-child(2) .insight-icon { background: var(--pink); }
+    .insight-card:nth-child(3) .insight-icon { background: var(--yellow); }
+    .insight-card h3 { margin: 0 0 8px; font-size: 18px; }
+    .insight-card p { margin: 0; color: var(--ink-soft); font-size: 14px; }
+
+    .guidance-grid { margin-top: 24px; display: grid; grid-template-columns: .95fr 1.05fr; gap: 24px; }
+    .guidance-card { padding: clamp(25px, 4vw, 38px); border-radius: var(--radius-xl); }
+    .risk-card { border: 1.5px solid #efb6a6; background: #fff0eb; }
+    .remedy-card { border: 1.5px solid #b9dbc8; background: #edf8f1; }
+    .section-label { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 13px; font-weight: 900; }
+    .section-label span { font-size: 19px; }
+    .guidance-card h3 { margin: 0 0 12px; font-size: clamp(23px, 3vw, 29px); line-height: 1.25; }
+    .guidance-card p { margin: 0; color: var(--ink-soft); }
+    .remedy-list { margin: 17px 0 0; padding: 0; list-style: none; }
+    .remedy-list li { position: relative; margin-top: 10px; padding-left: 30px; color: var(--ink-soft); }
+    .remedy-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      width: 20px;
+      height: 20px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .give-section { margin-top: 52px; }
+    .give-heading { max-width: 680px; margin-bottom: 24px; }
+    .give-heading .section-label { color: var(--orange-deep); }
+    .give-heading h2 { margin: 0; font-size: clamp(32px, 4.5vw, 50px); line-height: 1.12; letter-spacing: -.035em; }
+    .give-heading p { margin: 12px 0 0; color: var(--ink-soft); }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: 190px 1fr;
+      overflow: hidden;
+      border: 2px solid var(--ink);
+      border-radius: var(--radius-xl);
+      background: var(--paper);
+      box-shadow: 8px 9px 0 var(--ink);
+    }
+    .project-art {
+      position: relative;
+      min-height: 250px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: var(--yellow);
+      border-right: 2px solid var(--ink);
+    }
+    .project-art::before, .project-art::after {
+      content: "";
+      position: absolute;
+      border: 2px solid rgba(24,60,52,.42);
+      border-radius: 50%;
+    }
+    .project-art::before { width: 160px; height: 160px; top: -82px; left: -40px; }
+    .project-art::after { width: 120px; height: 120px; right: -50px; bottom: -42px; }
+    .project-symbol { position: relative; z-index: 2; font-size: 72px; filter: drop-shadow(3px 5px 0 rgba(24,60,52,.16)); }
+    .project-copy { padding: clamp(25px, 4vw, 38px); }
+    .project-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin-bottom: 12px; }
+    .project-tag { padding: 6px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green); font-size: 12px; font-weight: 900; }
+    .project-live { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); font-size: 12px; font-weight: 700; }
+    .project-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2da66c; box-shadow: 0 0 0 4px rgba(45,166,108,.13); }
+    .project-copy h3 { margin: 0; font-size: clamp(24px, 3.2vw, 34px); line-height: 1.22; letter-spacing: -.025em; }
+    .project-copy p { max-width: 650px; margin: 10px 0 22px; color: var(--ink-soft); }
+    .project-button {
+      width: fit-content;
+      min-height: 48px;
+      padding: 11px 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 2px solid var(--ink);
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 3px 4px 0 var(--ink);
+      text-decoration: none;
+    }
+    .project-button:hover { background: var(--orange-deep); transform: translateY(-2px); box-shadow: 4px 6px 0 var(--ink); }
+    .project-note { margin: 20px 0 0; color: #6a7973; font-size: 12px; }
+
+    .result-actions { margin-top: 28px; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .secondary-button {
+      min-height: 48px;
+      padding: 10px 18px;
+      border: 1.5px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 2px 3px 0 var(--ink);
+    }
+    .secondary-button:hover { background: var(--yellow); transform: translateY(-1px); }
+
+    footer {
+      padding: 26px 20px calc(26px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--ink-soft);
+      font-size: 12px;
+    }
+    footer strong { color: var(--ink); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: 50;
+      padding: 11px 16px;
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+      font-size: 13px;
+      font-weight: 800;
+      opacity: 0;
+      transform: translate(-50%, 20px);
+      pointer-events: none;
+      transition: .25s ease;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .heart-pop {
+      position: fixed;
+      z-index: 80;
+      font-size: 18px;
+      pointer-events: none;
+      animation: floatHeart 1.3s ease-out forwards;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: none; } }
+    @keyframes floatHeart { 0% { opacity: 0; transform: translateY(10px) scale(.6) rotate(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(-130px) scale(1.2) rotate(22deg); } }
+
+    @media (max-width: 880px) {
+      .hero { min-height: auto; grid-template-columns: 1fr; padding-top: 38px; }
+      .hero-copy { text-align: center; }
+      h1, .hero-lead { margin-left: auto; margin-right: auto; }
+      .eyebrow, .trust-row { margin-left: auto; margin-right: auto; justify-content: center; }
+      .fortune-shell { width: min(560px, 100%); margin: 0 auto; }
+      .result-hero { grid-template-columns: 1fr; text-align: center; }
+      .result-summary { margin-left: auto; margin-right: auto; }
+      .birth-signature { justify-content: center; }
+      .score-orbit { margin-top: 26px; }
+      .insight-grid { grid-template-columns: 1fr; }
+      .insight-card { min-height: auto; }
+      .guidance-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 620px) {
+      .site-header, .hero, .results, .how-it-works { width: min(100% - 28px, 1180px); }
+      .site-header { height: 68px; }
+      .brand-copy { font-size: 17px; }
+      .taejai-link span { display: none; }
+      .hero { margin-top: 0; margin-bottom: 58px; gap: 42px; }
+      h1 { font-size: clamp(44px, 15vw, 64px); }
+      .fortune-card { border-radius: 24px; box-shadow: 6px 7px 0 var(--ink), var(--shadow); }
+      .field-row { grid-template-columns: 1fr; gap: 0; }
+      .how-it-works { grid-template-columns: auto 1fr; padding: 22px 10px; }
+      .result-hero { min-height: 0; padding-top: 40px; border-radius: 26px; }
+      .result-hero h2 { font-size: 39px; }
+      .score-orbit { transform: scale(.84); margin: -5px 0; }
+      .project-card { grid-template-columns: 1fr; box-shadow: 6px 7px 0 var(--ink); }
+      .project-art { min-height: 155px; border-right: 0; border-bottom: 2px solid var(--ink); }
+      .project-button { width: 100%; justify-content: center; }
+      .orbit-decoration { right: -30px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#fortune-form">ข้ามไปกรอกวันเกิด</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="ดวงดี หน้าแรก">
+      <span class="brand-mark" aria-hidden="true">♥</span>
+      <span class="brand-copy">ดวง<em>ดี</em></span>
+    </a>
+    <a class="taejai-link" href="https://taejai.com/th" target="_blank" rel="noopener noreferrer">
+      <span>ร่วมสร้างเรื่องดี ๆ กับ</span> taejai.com ↗
+    </a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ผูกดวงไทยฉบับหัวใจดี ✦</p>
+        <h1 id="hero-title">ดูดวงวันนี้<br>แล้วส่งต่อ<br><span class="hero-highlight">เรื่องดี ๆ</span></h1>
+        <p class="hero-lead">อ่านจังหวะชีวิตจากวันเกิด ค้นหาพลังที่โดดเด่น สิ่งที่ควรใส่ใจ และเปลี่ยนคำแนะนำให้เป็นการลงมือทำเพื่อสังคม</p>
+        <div class="trust-row" aria-label="คุณสมบัติ">
+          <span><i>✓</i> ไม่เก็บข้อมูลวันเกิด</span>
+          <span><i>♡</i> เน้นกำลังใจ ไม่สร้างความกลัว</span>
+          <span><i>✦</i> ใช้เวลาราว 1 นาที</span>
+        </div>
+      </div>
+
+      <div class="fortune-shell">
+        <div class="orbit-decoration" aria-hidden="true"></div>
+        <form class="fortune-card" id="fortune-form" novalidate>
+          <p class="card-kicker">เริ่มผูกดวง</p>
+          <h2>คุณเกิดวันไหน?</h2>
+          <p class="card-desc">เราจะอ่านดาวประจำวันเกิดและจังหวะดาวของวันนี้ให้คุณ</p>
+
+          <div class="field">
+            <label for="birthdate">วัน / เดือน / ปีเกิด</label>
+            <input id="birthdate" name="birthdate" type="date" required aria-describedby="date-error">
+            <p class="error-message" id="date-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="birthtime">เวลาเกิด <small>(ถ้าทราบ)</small></label>
+              <input id="birthtime" name="birthtime" type="time">
+            </div>
+            <div class="field">
+              <label for="nickname">ชื่อเล่น <small>(ไม่บังคับ)</small></label>
+              <input id="nickname" name="nickname" type="text" maxlength="24" autocomplete="nickname" placeholder="เช่น มิน">
+            </div>
+          </div>
+
+          <button class="primary-button" type="submit"><span aria-hidden="true">✦</span> เปิดคำพยากรณ์ของฉัน</button>
+          <p class="form-footnote">ข้อมูลทั้งหมดประมวลผลบนอุปกรณ์นี้และจะไม่ถูกบันทึก</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="how-it-works" aria-label="วิธีการอ่านดวง">
+      <span class="step-number">1</span><span class="step-copy"><strong>ดาววันเกิด</strong><small>พลังพื้นฐานของคุณ</small></span>
+      <span class="step-number">2</span><span class="step-copy"><strong>กำลังวัน</strong><small>อ่านจังหวะระยะนี้</small></span>
+      <span class="step-number">3</span><span class="step-copy"><strong>พลังการให้</strong><small>เปลี่ยนดวงเป็นการลงมือ</small></span>
+    </section>
+
+    <section class="results" id="results" aria-live="polite" tabindex="-1">
+      <div class="result-hero">
+        <div>
+          <p class="result-overline" id="result-date">คำพยากรณ์วันนี้</p>
+          <h2 id="result-title">จังหวะใหม่กำลังเปิดรับคุณ</h2>
+          <p class="result-summary" id="result-summary"></p>
+          <div class="birth-signature" id="birth-signature"></div>
+        </div>
+        <div class="score-orbit" aria-label="คะแนนพลังดวงช่วงนี้">
+          <span class="score-dot" aria-hidden="true"></span>
+          <div class="score-circle">
+            <div class="score-inner">
+              <strong class="score-number" id="score-number">82</strong>
+              <span class="score-label">พลังดวงช่วงนี้</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="insight-grid">
+        <article class="insight-card">
+          <div class="insight-icon" aria-hidden="true">☀</div>
+          <h3>พลังที่กำลังโดดเด่น</h3>
+          <p id="strength-copy"></p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-icon" aria-hidden="true">↗</div>
+          <h3>โอกาสที่ควรคว้า</h3>
+          <p id="opportunity-copy"></p>
+        </article>
+        <article class="insight-card">
+          <div class="insight-icon" aria-hidden="true">♡</div>
+          <h3>คนที่ส่งพลังให้คุณ</h3>
+          <p id="people-copy"></p>
+        </article>
+      </div>
+
+      <div class="guidance-grid">
+        <article class="guidance-card risk-card">
+          <p class="section-label"><span aria-hidden="true">◔</span> สิ่งที่ควรใส่ใจในระยะนี้</p>
+          <h3 id="risk-title"></h3>
+          <p id="risk-copy"></p>
+        </article>
+        <article class="guidance-card remedy-card">
+          <p class="section-label"><span aria-hidden="true">✦</span> ปรับจังหวะให้เบาและลื่นขึ้น</p>
+          <h3 id="remedy-title"></h3>
+          <ul class="remedy-list" id="remedy-list"></ul>
+        </article>
+      </div>
+
+      <section class="give-section" aria-labelledby="give-title">
+        <div class="give-heading">
+          <p class="section-label"><span aria-hidden="true">♥</span> พลังการให้ที่สอดคล้องกับดวง</p>
+          <h2 id="give-title">เปลี่ยนคำพยากรณ์ให้เป็นพลังดีที่เกิดขึ้นจริง</h2>
+          <p id="give-reason"></p>
+        </div>
+
+        <article class="project-card">
+          <div class="project-art" id="project-art" aria-hidden="true"><span class="project-symbol" id="project-symbol">🌱</span></div>
+          <div class="project-copy">
+            <div class="project-meta">
+              <span class="project-tag" id="project-tag">สิ่งแวดล้อม / ธรรมชาติ</span>
+              <span class="project-live">โครงการบนเทใจ</span>
+            </div>
+            <h3 id="project-title"></h3>
+            <p id="project-desc"></p>
+            <a class="project-button" id="project-link" href="https://taejai.com/th" target="_blank" rel="noopener noreferrer">ดูโครงการและร่วมสนับสนุน <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <p class="project-note">โครงการแนะนำตรวจสอบจาก taejai.com เมื่อ 18 ส.ค. 2569 โปรดตรวจสอบสถานะและรายละเอียดบนหน้าโครงการอีกครั้งก่อนสนับสนุน</p>
+      </section>
+
+      <div class="result-actions">
+        <button class="secondary-button" id="share-button" type="button">คัดลอกคำทำนาย ♡</button>
+        <button class="secondary-button" id="restart-button" type="button">ดูดวงใหม่อีกครั้ง</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>ดวงดี</strong> เป็นประสบการณ์เพื่อความบันเทิงและกำลังใจ ไม่ใช่คำแนะนำทางการแพทย์ การเงิน หรือการตัดสินใจสำคัญในชีวิต
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite">คัดลอกคำทำนายแล้ว</div>
+
+  <script>
+    (() => {
+      const planets = [
+        { day: 'วันอาทิตย์', planet: 'พระอาทิตย์', color: 'แดง', power: 6, gift: 'ความมั่นใจและการนำทาง', element: 'ไฟ' },
+        { day: 'วันจันทร์', planet: 'พระจันทร์', color: 'เหลืองนวล', power: 15, gift: 'ความอ่อนโยนและการรับฟัง', element: 'น้ำ' },
+        { day: 'วันอังคาร', planet: 'พระอังคาร', color: 'ชมพู', power: 8, gift: 'ความกล้าและพลังลงมือ', element: 'ลม' },
+        { day: 'วันพุธ', planet: 'พระพุธ', color: 'เขียว', power: 17, gift: 'ความคิดไวและการสื่อสาร', element: 'ดิน' },
+        { day: 'วันพฤหัสบดี', planet: 'พระพฤหัสบดี', color: 'ส้ม', power: 19, gift: 'ปัญญาและการเติบโต', element: 'ดิน' },
+        { day: 'วันศุกร์', planet: 'พระศุกร์', color: 'ฟ้า', power: 21, gift: 'เสน่ห์และความประณีต', element: 'น้ำ' },
+        { day: 'วันเสาร์', planet: 'พระเสาร์', color: 'ม่วง', power: 10, gift: 'ความอดทนและวางรากฐาน', element: 'ไฟ' }
+      ];
+
+      const rahu = { day: 'วันพุธกลางคืน', planet: 'พระราหู', color: 'เทา', power: 12, gift: 'ไหวพริบและการเปลี่ยนวิกฤต', element: 'ลม' };
+
+      const strengths = [
+        'ความชัดเจนจะกลับมาเมื่อคุณเลือกทำทีละเรื่อง งานที่ค้างมีแนวโน้มคลี่คลายจากการจัดลำดับที่เรียบง่าย',
+        'เสน่ห์จากการสื่อสารกำลังทำงาน คนรอบตัวพร้อมเปิดใจเมื่อคุณพูดตรงอย่างอ่อนโยน',
+        'แรงสร้างสรรค์เด่นเป็นพิเศษ เหมาะกับการเริ่มต้น ทดลอง หรือหยิบสิ่งเก่ามาปรับให้ดีขึ้น',
+        'พลังของความสม่ำเสมอกำลังส่งผล สิ่งเล็ก ๆ ที่ทำต่อเนื่องจะพาไปไกลกว่าการเร่งในครั้งเดียว',
+        'คุณมองเห็นความเชื่อมโยงที่คนอื่นอาจมองข้าม จึงเหมาะกับการแก้โจทย์และเป็นคนประสานใจ',
+        'ความเมตตาของคุณเป็นแม่เหล็กดึงโอกาสดี การช่วยเหลือโดยไม่ฝืนตัวเองจะคืนพลังกลับมา'
+      ];
+
+      const opportunities = [
+        'เปิดรับบทสนทนาใหม่ใน 7–14 วันนี้ โดยเฉพาะเรื่องงานหรือการเรียน คำชวนสั้น ๆ อาจต่อยอดเป็นโอกาสระยะยาว',
+        'เหมาะกับการสะสางเรื่องเงิน วางแผนรายจ่าย หรือเริ่มออมเป้าหมายเล็ก ๆ จะเห็นความมั่นคงชัดขึ้น',
+        'มีจังหวะดีจากการเรียนรู้ทักษะใหม่ เลือกสิ่งที่ใช้ได้จริงหนึ่งอย่างแล้วลงมือภายในสัปดาห์นี้',
+        'ความสัมพันธ์จะอบอุ่นจากการเป็นฝ่ายทักก่อน นัดพบหรือส่งข้อความขอบคุณใครสักคน',
+        'โปรเจกต์ที่เคยลังเลเริ่มมีทางเดิน ลองทำต้นแบบเล็กที่สุดแทนการรอให้ทุกอย่างพร้อม',
+        'การออกไปพบพื้นที่หรือผู้คนใหม่ ๆ จะเติมมุมมองและช่วยให้ตัดสินใจเรื่องที่ค้างใจได้ง่ายขึ้น'
+      ];
+
+      const people = [
+        'ผู้ใหญ่หรือคนมีประสบการณ์จะเป็นเข็มทิศสำคัญ ขอคำแนะนำแบบเจาะจงแล้วคุณจะได้คำตอบที่นำไปใช้ได้จริง',
+        'เพื่อนที่คุยกันตรง ๆ จะช่วยให้คุณเห็นมุมที่เบาลง อย่าเก็บทุกเรื่องไว้คิดคนเดียว',
+        'คนในครอบครัวมีพลังหนุนดวง ลองแบ่งเวลาเล็ก ๆ เพื่อรับฟังกันโดยไม่รีบแก้ปัญหา',
+        'เพื่อนร่วมงานหรือคู่คิดต่างวัยจะช่วยเปิดประตูใหม่ ความแตกต่างครั้งนี้เป็นข้อได้เปรียบ',
+        'คนที่คุณเคยช่วยไว้มีแนวโน้มส่งต่อโอกาสกลับมา รับน้ำใจได้โดยไม่ต้องรู้สึกเกรงใจเกินไป'
+      ];
+
+      const themes = [
+        {
+          key: 'flow', title: 'อย่าเร่งในวันที่จังหวะยังต้องการพื้นที่',
+          copy: 'ช่วงนี้มีโอกาสรู้สึกว่างานหรือแผนบางอย่างไม่ไหลตามใจ นี่ไม่ใช่สัญญาณร้าย แต่เป็นคำเตือนให้เผื่อเวลา ตรวจรายละเอียด และไม่รับภาระเกินกำลัง',
+          remedyTitle: 'คืนความไหลลื่นด้วยการสร้างพื้นที่ว่าง',
+          remedies: ['เคลียร์งานค้างชิ้นเล็กหนึ่งชิ้นก่อนเริ่มเรื่องใหม่', 'ดื่มน้ำให้พอและเดินใกล้พื้นที่สีเขียว 15 นาที', 'เว้นระยะ 1 คืนก่อนตอบรับเรื่องที่ผูกพันระยะยาว'],
+          reason: 'ดวงระยะนี้ต้องการพลังของการฟื้นฟูและความต่อเนื่อง การช่วยดูแลป่าต้นน้ำจึงเป็นสัญลักษณ์ของการเปิดทางให้สิ่งต่าง ๆ กลับมาเติบโตและไหลเวียน',
+          project: { tag: 'สิ่งแวดล้อม / ธรรมชาติ', symbol: '🌳', color: '#ffd85a', title: 'ดูแลต้นไม้ให้ได้ป่า ที่ภูหลง', desc: 'ร่วมดูแลต้นไม้ 1,000 ต้นอย่างต่อเนื่อง 3 ปี ป้องกันไฟป่าและฟื้นฟูป่าต้นน้ำให้ชุมชนรอบพื้นที่', url: 'https://taejai.com/th/project/ots-env-treefordhamma-phu-Long' }
+        },
+        {
+          key: 'elder', title: 'ใส่ใจสุขภาพและความรู้สึกของผู้ใหญ่ในบ้าน',
+          copy: 'ระยะนี้ภาระของผู้ใหญ่หรือผู้สูงอายุอาจถูกมองข้ามเพราะทุกคนต่างยุ่ง ลองสังเกตการพักผ่อน อารมณ์ และนัดหมายสุขภาพ โดยไม่ตีความว่าเป็นลางร้าย',
+          remedyTitle: 'เสริมความมั่นคงด้วยการดูแลกันข้ามวัย',
+          remedies: ['โทรหรือแวะถามสารทุกข์สุขดิบผู้ใหญ่ด้วยคำถามง่าย ๆ', 'ชวนตรวจรายการยาและนัดสุขภาพที่อาจหลงลืม', 'แบ่งปันประสบการณ์ระหว่างวัยโดยให้ผู้ใหญ่เป็นผู้เล่า'],
+          reason: 'พลังของคุณในช่วงนี้เด่นเมื่อได้เชื่อมคนต่างวัย การสนับสนุนให้ผู้สูงอายุมีพื้นที่ มีบทบาท และมีชุมชน จะช่วยเปลี่ยนความห่วงใยให้เป็นการดูแลที่จับต้องได้',
+          project: { tag: 'ผู้สูงอายุ', symbol: '🫶', color: '#ffd9d0', title: 'ส่งเสริมศักยภาพผู้สูงอายุ: พลังแห่งการเปลี่ยนแปลงสังคมเมือง 2026', desc: 'สร้างพื้นที่ให้ผู้สูงอายุได้พัฒนาสุขภาวะ เป็นผู้นำการเปลี่ยนแปลง และส่งต่อประสบการณ์สู่ชุมชน', url: 'https://taejai.com/th/project/eld-younghappy2026' }
+        },
+        {
+          key: 'health', title: 'ร่างกายกำลังขอจังหวะพักที่จริงจังกว่าเดิม',
+          copy: 'ความตั้งใจดีอาจทำให้คุณรับหลายเรื่องพร้อมกัน ระวังความล้าสะสม การนอนน้อย หรือมองข้ามสัญญาณเล็ก ๆ ของร่างกาย หากมีอาการผิดปกติควรปรึกษาผู้เชี่ยวชาญ',
+          remedyTitle: 'เติมลมหายใจให้กายและแผนงาน',
+          remedies: ['กำหนดเวลาหยุดงานหน้าจอให้ชัดอย่างน้อยหนึ่งช่วง', 'หายใจช้า ๆ หรือยืดตัว 5 นาทีระหว่างงาน', 'เลือกงานสำคัญเพียง 3 เรื่องต่อวัน'],
+          reason: 'จังหวะนี้เหมาะกับการส่งต่อพลังแห่งการพักฟื้น การร่วมเติมอุปกรณ์ดูแลผู้ป่วย ช่วยให้ “ลมหายใจ” ที่คุณกำลังดูแลในตัวเองส่งต่อไปถึงผู้อื่นด้วย',
+          project: { tag: 'สุขภาพ / ผู้ป่วย', symbol: '💨', color: '#d8eef6', title: 'ลมหายใจแห่งความหวัง โรงพยาบาลแม่อาย', desc: 'ร่วมจัดหาเครื่องผลิตออกซิเจน เครื่องฟอกอากาศ และเตียงสำหรับผู้ป่วยภาวะพึ่งพิงในชุมชนชายแดน', url: 'https://taejai.com/th/project/sck-breath-maeai-hospital' }
+        },
+        {
+          key: 'mind', title: 'ความคิดอาจดังเกินไปในช่วงที่ต้องตัดสินใจ',
+          copy: 'มีแนวโน้มคิดวนหรือเก็บคำพูดของคนอื่นมาขยายความ ระยะนี้ข้อเท็จจริงและความรู้สึกอาจปะปนกัน ลองชะลอการสรุป และขอพื้นที่รับฟังเมื่อใจเริ่มหนัก',
+          remedyTitle: 'ปรับคลื่นใจด้วยการฟังอย่างไม่ตัดสิน',
+          remedies: ['เขียนสิ่งที่ควบคุมได้และไม่ได้แยกเป็นสองฝั่ง', 'คุยกับคนที่ไว้ใจโดยบอกก่อนว่าต้องการให้รับฟัง', 'พักจากข่าวหรือโซเชียลหนึ่งช่วงก่อนนอน'],
+          reason: 'ดวงช่วงนี้ต้องการพื้นที่ปลอดภัยให้ความรู้สึก การสนับสนุนสายด่วนสุขภาพใจจึงเป็นการส่งต่อ “การรับฟัง” ที่ทั้งคุณและใครอีกหลายคนอาจต้องการ',
+          project: { tag: 'สุขภาพใจ', symbol: '🎧', color: '#e7dcf5', title: 'HelpLine สายด่วนสุขภาพใจ เป็นเพื่อนรับฟังเราเข้าใจ', desc: 'สนับสนุนพื้นที่รับฟังและความช่วยเหลือด้านสุขภาพใจ เพื่อให้คนที่กำลังเปราะบางไม่ต้องอยู่กับความทุกข์เพียงลำพัง', url: 'https://taejai.com/th/project/ost-helpline' }
+        },
+        {
+          key: 'family', title: 'ดูแลคำพูดกับคนใกล้ตัวให้มากกว่าความถูกต้อง',
+          copy: 'ความหวังดีที่พูดเร็วเกินไปอาจฟังเหมือนแรงกดดัน โดยเฉพาะกับเด็กหรือคนในครอบครัว เลือกจังหวะและถามความต้องการก่อนให้คำแนะนำ จะรักษาความสัมพันธ์ได้ดี',
+          remedyTitle: 'เพิ่มพลังอบอุ่นด้วยการมองเห็นความต้องการพื้นฐาน',
+          remedies: ['ฟังให้จบก่อนเสนอทางออก', 'แบ่งมื้ออาหารหรือเวลาคุณภาพกับคนในบ้าน', 'ชื่นชมความพยายามที่เฉพาะเจาะจงหนึ่งเรื่อง'],
+          reason: 'พลังดวงกำลังชวนให้คุณหล่อเลี้ยงความปลอดภัยพื้นฐาน การสนับสนุนอาหารให้เด็กที่ผ่านประสบการณ์ยากลำบาก คือการเปลี่ยนความอบอุ่นให้เกิดขึ้นจริงในทุกมื้อ',
+          project: { tag: 'เด็กและเยาวชน', symbol: '🍲', color: '#ffd9d0', title: 'อาหาร 3 มื้อ ช่วยเด็กถูกทอดทิ้งและถูกทำร้าย (ปี 2570)', desc: 'ร่วมเติมมื้ออาหารและความมั่นคงให้เด็กที่ต้องการพื้นที่ปลอดภัยในการฟื้นตัวและเติบโต', url: 'https://taejai.com/th/project/chd-dekbanwangjai70' }
+        },
+        {
+          key: 'work', title: 'ความคาดหวังสูงอาจทำให้งานหนักกว่าที่ควร',
+          copy: 'มีจังหวะต้องรับผิดชอบแทนคนอื่นหรือแก้งานหลายรอบ ระวังการทำทุกอย่างด้วยตัวเองจนพลังตก การขอความช่วยเหลือและกำหนดขอบเขตจะทำให้งานเดินไกลกว่า',
+          remedyTitle: 'เสริมปัญญาด้วยการแบ่งบทบาทให้ชัด',
+          remedies: ['เขียนว่าใครรับผิดชอบอะไรให้เห็นตรงกัน', 'กันช่วงทำงานลึก 45 นาทีโดยปิดการแจ้งเตือน', 'ส่งต่อความรู้หนึ่งอย่างให้คนอื่นทำต่อได้'],
+          reason: 'จังหวะนี้ดวงเปิดจากการแบ่งเบาภาระและคืนคนให้กับงานที่มีความหมาย การช่วยลดภาระธุรการให้ครูจึงสอดคล้องกับพลังของการจัดระบบและส่งต่อโอกาสเรียนรู้',
+          project: { tag: 'การศึกษา', symbol: '📚', color: '#dff2e7', title: 'จ้างธุรการ คืนครูสู่ห้องเรียน โรงเรียนบ้านนาป่าแปก', desc: 'ช่วยแบ่งเบาภาระงานธุรการ เพื่อให้ครูได้กลับไปใช้เวลาและพลังกับการสอนนักเรียนอย่างเต็มที่', url: 'https://taejai.com/th/project/chd-Hiring-administrative-staff-to-return-teachers-to-the-classroom' }
+        },
+        {
+          key: 'relation', title: 'ตั้งขอบเขตให้ชัดก่อนความเกรงใจจะกลายเป็นความอึดอัด',
+          copy: 'คุณอาจถูกขอให้ยอมในเรื่องที่ไม่สบายใจ การรักษาความสัมพันธ์ไม่จำเป็นต้องแลกกับความปลอดภัยหรือคุณค่าของตัวเอง พูดให้ชัด สุภาพ และขอความช่วยเหลือเมื่อจำเป็น',
+          remedyTitle: 'เสริมพลังใจด้วยขอบเขตที่อ่อนโยนแต่มั่นคง',
+          remedies: ['ซ้อมประโยคปฏิเสธสั้น ๆ ที่ไม่ต้องอธิบายยาว', 'บอกคนที่ไว้ใจหนึ่งคนเมื่อมีสถานการณ์ไม่ปลอดภัย', 'เลือกอยู่ใกล้พื้นที่และผู้คนที่เคารพขอบเขตของคุณ'],
+          reason: 'พลังช่วงนี้เกี่ยวกับการปกป้องโดยไม่ลดทอนความอ่อนโยน การสนับสนุนผู้หญิงให้เป็นผู้พิทักษ์ชุมชน ช่วยส่งต่อความปลอดภัยและศักดิ์ศรีให้กว้างขึ้น',
+          project: { tag: 'ความปลอดภัย / ผู้หญิง', symbol: '🛡️', color: '#ffd9d0', title: 'สร้างสตรีผู้พิทักษ์ ดูแลชีวิต ยุติความรุนแรง', desc: 'เสริมศักยภาพผู้หญิงในชุมชนให้ดูแลชีวิต รับมือความรุนแรง และสร้างเครือข่ายความปลอดภัยที่เข้าถึงได้', url: 'https://taejai.com/th/project/ots_female-guardian' }
+        },
+        {
+          key: 'compassion', title: 'อย่าให้ความรีบทำให้มองข้ามสิ่งเล็ก ๆ ที่ต้องการความช่วยเหลือ',
+          copy: 'ระยะนี้งานเร่งอาจดึงความสนใจไปหมด ลองเผื่อพื้นที่ให้เรื่องนอกแผนและคนหรือสัตว์ที่พึ่งพาคุณอยู่ ความเมตตาเล็ก ๆ จะช่วยให้ใจกลับมาอยู่กับปัจจุบัน',
+          remedyTitle: 'คืนความนุ่มนวลด้วยการดูแลชีวิตรอบตัว',
+          remedies: ['ทำความดีเล็ก ๆ ที่เห็นผลได้ภายในวันนี้', 'จัดมุมพักให้ตัวเองและสัตว์เลี้ยงสะอาดปลอดภัย', 'ชะลอหนึ่งจังหวะก่อนผ่านสิ่งที่กำลังร้องขอความช่วยเหลือ'],
+          reason: 'พลังดวงเด่นจากเมตตาที่ลงมือทันเวลา การช่วยสัตว์จากเหตุฉุกเฉินคือการเปลี่ยนความอ่อนโยนในตัวคุณให้กลายเป็นโอกาสรอดของอีกชีวิต',
+          project: { tag: 'สัตว์', symbol: '🐾', color: '#ffe1ad', title: 'ช่วยเหลือเจ้าสี่ขาจากบ้านไฟไหม้ย่านสุขาภิบาล', desc: 'ร่วมดูแล รักษา และฟื้นฟูสัตว์ที่ได้รับผลกระทบจากเหตุเพลิงไหม้ ให้กลับมาปลอดภัยอีกครั้ง', url: 'https://taejai.com/th/project/anm-thevoice-urgentcase' }
+        }
+      ];
+
+      const form = document.getElementById('fortune-form');
+      const dateInput = document.getElementById('birthdate');
+      const timeInput = document.getElementById('birthtime');
+      const nicknameInput = document.getElementById('nickname');
+      const dateError = document.getElementById('date-error');
+      const results = document.getElementById('results');
+      const toast = document.getElementById('toast');
+
+      const thaiTodayParts = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Bangkok', year: 'numeric', month: '2-digit', day: '2-digit'
+      }).formatToParts(new Date()).reduce((acc, part) => (acc[part.type] = part.value, acc), {});
+      const todayYmd = `${thaiTodayParts.year}-${thaiTodayParts.month}-${thaiTodayParts.day}`;
+      dateInput.max = todayYmd;
+
+      function parseLocalDate(value) {
+        const [y, m, d] = value.split('-').map(Number);
+        return new Date(y, m - 1, d, 12, 0, 0);
+      }
+
+      function getThaiDateText(date) {
+        return new Intl.DateTimeFormat('th-TH', { timeZone: 'Asia/Bangkok', day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+      }
+
+      function safeIndex(seed, length, offset = 0) {
+        return Math.abs((seed * 9301 + 49297 + offset * 233) % 233280) % length;
+      }
+
+      function makeSeed(birth, today) {
+        return birth.getFullYear() * 3 + (birth.getMonth() + 1) * 37 + birth.getDate() * 101 + today.getFullYear() + (today.getMonth() + 1) * 17 + today.getDate() * 43;
+      }
+
+      function getPlanet(birth) {
+        const weekday = birth.getDay();
+        if (weekday === 3 && timeInput.value && Number(timeInput.value.split(':')[0]) >= 18) return rahu;
+        return planets[weekday];
+      }
+
+      function createHearts() {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const symbols = ['♥', '✦', '●'];
+        const colors = ['#f36f3d', '#ffd85a', '#1d6655', '#ef9e96'];
+        for (let i = 0; i < 18; i++) {
+          const el = document.createElement('span');
+          el.className = 'heart-pop';
+          el.textContent = symbols[i % symbols.length];
+          el.style.left = `${12 + Math.random() * 76}%`;
+          el.style.top = `${56 + Math.random() * 28}%`;
+          el.style.color = colors[i % colors.length];
+          el.style.animationDelay = `${Math.random() * .45}s`;
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 1900);
+        }
+      }
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => toast.classList.remove('show'), 2200);
+      }
+
+      function renderFortune(birth) {
+        const now = new Date();
+        const today = parseLocalDate(todayYmd);
+        const planet = getPlanet(birth);
+        const currentPlanet = planets[today.getDay()];
+        const seed = makeSeed(birth, today) + planet.power;
+        const theme = themes[safeIndex(seed, themes.length, today.getDay())];
+        const name = nicknameInput.value.trim();
+        const score = 72 + safeIndex(seed, 22, 7);
+        const titleLead = score >= 87 ? 'พลังดีของคุณกำลังขยายตัว' : score >= 79 ? 'จังหวะของคุณกำลังเปิดกว้าง' : 'ดวงกำลังค่อย ๆ ผลิบาน';
+        const greeting = name ? `${name}, ` : '';
+
+        document.getElementById('result-date').textContent = `คำพยากรณ์ ณ ${getThaiDateText(now)}`;
+        document.getElementById('result-title').textContent = `${greeting}${titleLead}`;
+        document.getElementById('result-summary').textContent = `พลังของ${planet.planet}ประจำ${planet.day}กำลังประสานกับ${currentPlanet.planet}ของวันนี้ จุดเด่นคือ${planet.gift} หากค่อย ๆ วางจังหวะและเลือกสิ่งสำคัญ คุณจะเห็นความคืบหน้าที่ชัดขึ้นใน 7–14 วันข้างหน้า`;
+        document.getElementById('score-number').textContent = score;
+        document.getElementById('birth-signature').innerHTML = [
+          `${planet.day} · ${planet.planet}`,
+          `ธาตุ${planet.element}`,
+          `กำลังวัน ${planet.power}`,
+          `สีหนุนใจ: ${planet.color}`
+        ].map(item => `<span>${item}</span>`).join('');
+
+        document.getElementById('strength-copy').textContent = strengths[safeIndex(seed, strengths.length, 1)];
+        document.getElementById('opportunity-copy').textContent = opportunities[safeIndex(seed, opportunities.length, 2)];
+        document.getElementById('people-copy').textContent = people[safeIndex(seed, people.length, 3)];
+        document.getElementById('risk-title').textContent = theme.title;
+        document.getElementById('risk-copy').textContent = theme.copy;
+        document.getElementById('remedy-title').textContent = theme.remedyTitle;
+        document.getElementById('remedy-list').innerHTML = theme.remedies.map(item => `<li>${item}</li>`).join('');
+        document.getElementById('give-reason').textContent = theme.reason;
+
+        const p = theme.project;
+        document.getElementById('project-tag').textContent = p.tag;
+        document.getElementById('project-symbol').textContent = p.symbol;
+        document.getElementById('project-art').style.background = p.color;
+        document.getElementById('project-title').textContent = p.title;
+        document.getElementById('project-desc').textContent = p.desc;
+        document.getElementById('project-link').href = p.url;
+
+        results.dataset.share = `${name ? name + ' · ' : ''}${planet.day} (${planet.planet})\nพลังดวงช่วงนี้ ${score}/100 — ${titleLead}\nสิ่งที่ควรใส่ใจ: ${theme.title}\nพลังการให้ที่เหมาะกับดวง: ${p.title}\nดูโครงการ: ${p.url}\n\nคำพยากรณ์เพื่อความบันเทิงและกำลังใจจาก “ดวงดี”`;
+        results.classList.add('is-visible');
+        requestAnimationFrame(() => {
+          results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => results.focus({ preventScroll: true }), 700);
+        });
+        createHearts();
+      }
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        dateError.textContent = '';
+        dateInput.setAttribute('aria-invalid', 'false');
+        if (!dateInput.value) {
+          dateError.textContent = 'กรุณาเลือกวันเกิดก่อนเปิดคำพยากรณ์';
+          dateInput.setAttribute('aria-invalid', 'true');
+          dateInput.focus();
+          return;
+        }
+        const birth = parseLocalDate(dateInput.value);
+        const today = parseLocalDate(todayYmd);
+        if (Number.isNaN(birth.getTime()) || birth > today) {
+          dateError.textContent = 'วันเกิดต้องไม่เป็นวันที่ในอนาคต';
+          dateInput.setAttribute('aria-invalid', 'true');
+          dateInput.focus();
+          return;
+        }
+        renderFortune(birth);
+      });
+
+      dateInput.addEventListener('input', () => {
+        dateError.textContent = '';
+        dateInput.setAttribute('aria-invalid', 'false');
+      });
+
+      document.getElementById('share-button').addEventListener('click', async () => {
+        const text = results.dataset.share || '';
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('คัดลอกคำทำนายแล้ว ♡');
+        } catch {
+          const helper = document.createElement('textarea');
+          helper.value = text;
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          helper.remove();
+          showToast('คัดลอกคำทำนายแล้ว ♡');
+        }
+      });
+
+      document.getElementById('restart-button').addEventListener('click', () => {
+        results.classList.remove('is-visible');
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        setTimeout(() => dateInput.focus({ preventScroll: true }), 550);
+      });
+    })();
+  </script>
+</body>
+</html>
